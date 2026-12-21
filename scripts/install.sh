@@ -84,6 +84,20 @@ if ! command -v node >/dev/null 2>&1; then
   NODE_PREINSTALLED=0
 fi
 
+# Track the Debian Node.js package separately (Node may also come from nvm).
+NODEJS_PACKAGE_PREINSTALLED=1
+if ! is_pkg_installed nodejs; then
+  NODEJS_PACKAGE_PREINSTALLED=0
+fi
+
+# Never remove a NodeSource repository that existed before this installer.
+NODE_REPO_ADDED=0
+if [ ! -f /etc/apt/sources.list.d/nodesource.list ] && [ ! -f /etc/apt/sources.list.d/nodesource.sources ]; then
+  NODE_REPO_WAS_ABSENT=1
+else
+  NODE_REPO_WAS_ABSENT=0
+fi
+
 PM2_PREINSTALLED=1
 if ! command -v pm2 >/dev/null 2>&1; then
   PM2_PREINSTALLED=0
@@ -113,6 +127,9 @@ if [ "$NEED_NODE" -eq 1 ]; then
     curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
   fi
   run_sudo apt-get install -y nodejs
+  if [ "$NODEJS_PACKAGE_PREINSTALLED" -eq 0 ] && [ "$NODE_REPO_WAS_ABSENT" -eq 1 ] && { [ -f /etc/apt/sources.list.d/nodesource.list ] || [ -f /etc/apt/sources.list.d/nodesource.sources ]; }; then
+    NODE_REPO_ADDED=1
+  fi
 fi
 
 ok "Node.js: $(node -v) | npm: $(npm -v)"
@@ -241,6 +258,8 @@ cat > "$MANIFEST_FILE" <<EOF
 INSTALL_DIR=$APP_DIR
 NODE_PREINSTALLED=$NODE_PREINSTALLED
 PM2_PREINSTALLED=$PM2_PREINSTALLED
+NODEJS_PACKAGE_PREINSTALLED=$NODEJS_PACKAGE_PREINSTALLED
+NODE_REPO_ADDED=$NODE_REPO_ADDED
 NEWLY_INSTALLED_PKGS=${NEWLY_INSTALLED_PKGS[*]:-}
 INSTALLED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
