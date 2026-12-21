@@ -44,21 +44,19 @@ Run this single command on a fresh **Ubuntu 20.04 / 22.04 / 24.04 VPS**.
 It automatically installs all prerequisites (**Node.js 20 LTS, FFmpeg, FFprobe, Chromaprint, SQLite, build tools, PM2**), clones the repository, **interactively asks for your `BOT_TOKEN` and Admin `Chat ID`**, initializes SQLite, and starts the bot:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/scripts/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/install.sh)
 ```
 
 ### Complete Uninstall (One-Line)
 To completely remove the bot, `.env`, SQLite database, logs, backups, PM2 service, **and all project prerequisites** (`ffmpeg`, `libchromaprint-tools`, `sqlite3`, `nodejs`, `pm2`) from your Ubuntu VPS:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/scripts/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/uninstall.sh)
 ```
-
-> Replace `YOUR_USERNAME/YOUR_REPO` with your GitHub username and repository name before sharing or running.
 
 If you want to specify a custom target folder or repo URL during install:
 ```bash
-REPO_URL="https://github.com/YOUR_USERNAME/YOUR_REPO.git" INSTALL_DIR="$HOME/music-bot" bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/scripts/install.sh)
+REPO_URL="https://github.com/Zenvoraa/music-bot.git" INSTALL_DIR="$HOME/music-bot" bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/install.sh)
 ```
 
 ---
@@ -100,7 +98,7 @@ All optional API keys can be omitted at startup — unconfigured providers disab
 
 2. **Clone & install dependencies:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git music-bot
+   git clone https://github.com/Zenvoraa/music-bot.git music-bot
    cd music-bot
    npm ci --omit=dev
    ```
