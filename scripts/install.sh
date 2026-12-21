@@ -127,6 +127,28 @@ if [ -f "$MANIFEST_FILE" ]; then
   done < "$MANIFEST_FILE"
 fi
 
+# Write a recovery manifest before changing the host. This lets the uninstaller
+# identify project-owned packages even if a later install step fails.
+write_install_manifest() {
+  local manifest_dir="${1:-$DEFAULT_INSTALL_DIR}"
+  cat > "$MANIFEST_FILE" <<EOF
+INSTALL_DIR=$manifest_dir
+NODE_PREINSTALLED=$NODE_PREINSTALLED
+PM2_PREINSTALLED=$PM2_PREINSTALLED
+NODEJS_PACKAGE_PREINSTALLED=$NODEJS_PACKAGE_PREINSTALLED
+NODE_REPO_ADDED=$NODE_REPO_ADDED
+NEWLY_INSTALLED_PKGS=${NEWLY_INSTALLED_PKGS[*]:-}
+INSTALLED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+EOF
+  chmod 600 "$MANIFEST_FILE"
+}
+
+INITIAL_APP_DIR="$DEFAULT_INSTALL_DIR"
+if [ -f "./package.json" ] && [ -f "./ecosystem.config.js" ] && [ -f "./index.js" ]; then
+  INITIAL_APP_DIR="$(pwd)"
+fi
+write_install_manifest "$INITIAL_APP_DIR"
+
 # 1. Install all OS & project prerequisites
 info "Updating apt and installing all prerequisites (FFmpeg, FFprobe, Chromaprint, SQLite, build tools)..."
 run_sudo apt-get update -y
@@ -183,6 +205,9 @@ else
   fi
   cd "$APP_DIR"
 fi
+
+# Refresh manifest with the final project path before installing app dependencies.
+write_install_manifest "$APP_DIR"
 
 # 4. Install Node dependencies
 info "Installing Node.js dependencies..."
@@ -277,16 +302,8 @@ info "Starting bot with PM2..."
 pm2 startOrReload ecosystem.config.js --update-env
 pm2 save
 
-# 8. Save installation manifest for clean uninstall
-cat > "$MANIFEST_FILE" <<EOF
-INSTALL_DIR=$APP_DIR
-NODE_PREINSTALLED=$NODE_PREINSTALLED
-PM2_PREINSTALLED=$PM2_PREINSTALLED
-NODEJS_PACKAGE_PREINSTALLED=$NODEJS_PACKAGE_PREINSTALLED
-NODE_REPO_ADDED=$NODE_REPO_ADDED
-NEWLY_INSTALLED_PKGS=${NEWLY_INSTALLED_PKGS[*]:-}
-INSTALLED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-EOF
+# 8. Save the final manifest after successful installation.
+write_install_manifest "$APP_DIR"
 
 echo ""
 ok "Installation complete! Your Telegram Music Downloader Bot is running."
