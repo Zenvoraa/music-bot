@@ -63,16 +63,16 @@ function makeUninstallSandbox(t, { pm2Apps = '[]', pm2Preinstalled = '0', nodePr
     'NODE_REPO_ADDED=0',
     'NEWLY_INSTALLED_PKGS=ffmpeg sqlite3',
     ''
-  ].join('\\n'));
+  ].join('\n'));
   const pm2Log = path.join(home, 'pm2.log');
   const sudoLog = path.join(home, 'sudo.log');
   const npmLog = path.join(home, 'npm.log');
   const mocks = {
-    sudo: '#!/bin/sh\\nprintf "%s\\n" "$*" >> "$SUDO_LOG"\\nexit 0\\n',
-    dpkg: '#!/bin/sh\\nexit 0\\n',
-    aptget: '#!/bin/sh\\nprintf "apt-get %s\\n" "$*" >> "$SUDO_LOG"\\nexit 0\\n',
-    npm: '#!/bin/sh\\nprintf "%s\\n" "$*" >> "$NPM_LOG"\\nexit 0\\n',
-    pm2: '#!/bin/sh\\nprintf "%s\\n" "$*" >> "$PM2_LOG"\\nif [ "$1" = "jlist" ]; then printf "%s\\n" "$PM2_APPS_JSON"; fi\\nexit 0\\n'
+    sudo: '#!/bin/sh\nprintf "%s\n" "$*" >> "$SUDO_LOG"\nexit 0\n',
+    dpkg: '#!/bin/sh\nexit 0\n',
+    aptget: '#!/bin/sh\nprintf "apt-get %s\n" "$*" >> "$SUDO_LOG"\nexit 0\n',
+    npm: '#!/bin/sh\nprintf "%s\n" "$*" >> "$NPM_LOG"\nexit 0\n',
+    pm2: '#!/bin/sh\nprintf "%s\n" "$*" >> "$PM2_LOG"\nif [ "$1" = "jlist" ]; then printf "%s\n" "$PM2_APPS_JSON"; fi\nexit 0\n'
   };
   for (const [name, body] of Object.entries(mocks)) {
     const file = name === 'aptget' ? 'apt-get' : name;
