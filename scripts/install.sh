@@ -182,6 +182,9 @@ ok "Node.js: $(node -v) | npm: $(npm -v)"
 ok "FFmpeg: $(ffmpeg -version | head -n 1)"
 ok "SQLite: $(sqlite3 --version)"
 
+# Persist Node.js and repository ownership before cloning or npm operations.
+write_install_manifest "$INITIAL_APP_DIR"
+
 # 3. Locate or clone repository
 if [ -f "./package.json" ] && [ -f "./ecosystem.config.js" ] && [ -f "./index.js" ]; then
   APP_DIR="$(pwd)"
