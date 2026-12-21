@@ -173,7 +173,7 @@ if [ "$NEED_NODE" -eq 1 ]; then
     curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   fi
   run_sudo apt-get install -y nodejs
-  if [ "$NODEJS_PACKAGE_PREINSTALLED" -eq 0 ] && [ "$NODE_REPO_WAS_ABSENT" -eq 1 ] && { [ -f /etc/apt/sources.list.d/nodesource.list ] || [ -f /etc/apt/sources.list.d/nodesource.sources ]; }; then
+  if [ "$NODE_REPO_WAS_ABSENT" -eq 1 ] && { [ -f /etc/apt/sources.list.d/nodesource.list ] || [ -f /etc/apt/sources.list.d/nodesource.sources ]; }; then
     NODE_REPO_ADDED=1
   fi
 fi
