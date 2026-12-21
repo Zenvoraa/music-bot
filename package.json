@@ -1,0 +1,40 @@
+{
+  "name": "telegram-music-downloader-bot",
+  "version": "1.0.0",
+  "description": "Production-ready Telegram Music Downloader Bot with fuzzy search, free music APIs, voice recognition, MP3 ID3 delivery, force subscription, and admin panel.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "db:init": "node scripts/init-db.js",
+    "health": "node scripts/health-check.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "telegram",
+    "music",
+    "bot",
+    "telegraf",
+    "sqlite",
+    "ffmpeg",
+    "jamendo",
+    "internet-archive",
+    "musicbrainz"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.4.7",
+    "form-data": "^4.0.1",
+    "fuse.js": "^7.0.0",
+    "telegraf": "^4.16.3"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  }
+}
