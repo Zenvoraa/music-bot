@@ -48,11 +48,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scri
 ```
 
 ### Complete Uninstall (One-Line)
-To completely remove the bot, `.env`, SQLite database, logs, backups, PM2 service, **and all project prerequisites** (`ffmpeg`, `libchromaprint-tools`, `sqlite3`, `nodejs`, `pm2`) from your Ubuntu VPS:
+To remove the bot, `.env`, SQLite database, logs, backups, and dependencies installed specifically by this project. The uninstaller tracks package ownership: it preserves Node.js, PM2, and system packages that were already present or are still used by other PM2 apps:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/uninstall.sh)
 ```
+
+The uninstaller removes this bot's PM2 process and project data. It removes the global PM2 package only if this installer originally installed PM2 and no other PM2 apps remain. It removes Node.js and apt prerequisites only when they were not installed before this project. Existing/shared server software is preserved.
 
 If you want to specify a custom target folder or repo URL during install:
 ```bash
