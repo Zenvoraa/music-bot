@@ -103,6 +103,30 @@ if ! command -v pm2 >/dev/null 2>&1; then
   PM2_PREINSTALLED=0
 fi
 
+# Preserve ownership information from earlier runs of this installer.
+# Re-running the installer must not make previously project-installed tools
+# look like pre-existing system software.
+if [ -f "$MANIFEST_FILE" ]; then
+  while IFS= read -r manifest_line || [ -n "$manifest_line" ]; do
+    case "$manifest_line" in
+      NODE_PREINSTALLED=0) NODE_PREINSTALLED=0 ;;
+      PM2_PREINSTALLED=0) PM2_PREINSTALLED=0 ;;
+      NODEJS_PACKAGE_PREINSTALLED=0) NODEJS_PACKAGE_PREINSTALLED=0 ;;
+      NODE_REPO_ADDED=1) NODE_REPO_ADDED=1 ;;
+      NEWLY_INSTALLED_PKGS=*)
+        prior_pkgs="${manifest_line#NEWLY_INSTALLED_PKGS=}"
+        for prior_pkg in $prior_pkgs; do
+          found=0
+          for current_pkg in "${NEWLY_INSTALLED_PKGS[@]}"; do
+            [ "$current_pkg" = "$prior_pkg" ] && found=1 && break
+          done
+          [ "$found" -eq 1 ] || NEWLY_INSTALLED_PKGS+=("$prior_pkg")
+        done
+        ;;
+    esac
+  done < "$MANIFEST_FILE"
+fi
+
 # 1. Install all OS & project prerequisites
 info "Updating apt and installing all prerequisites (FFmpeg, FFprobe, Chromaprint, SQLite, build tools)..."
 run_sudo apt-get update -y
