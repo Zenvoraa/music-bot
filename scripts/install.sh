@@ -5,14 +5,14 @@ set -euo pipefail
 # Telegram Music Downloader Bot - Interactive One-Line Ubuntu VPS Installer
 # ==============================================================================
 # Usage:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/scripts/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/install.sh)
 #
 # Optional environment overrides:
-#   REPO_URL="https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+#   REPO_URL="https://github.com/Zenvoraa/music-bot.git"
 #   INSTALL_DIR="$HOME/music-bot"
 # ==============================================================================
 
-DEFAULT_REPO_URL="${REPO_URL:-https://github.com/YOUR_USERNAME/YOUR_REPO.git}"
+DEFAULT_REPO_URL="${REPO_URL:-https://github.com/Zenvoraa/music-bot.git}"
 DEFAULT_INSTALL_DIR="${INSTALL_DIR:-$HOME/music-bot}"
 MANIFEST_FILE="$HOME/.music-bot-install.manifest"
 
@@ -146,7 +146,7 @@ else
     info "Repository already exists in $APP_DIR. Pulling latest changes..."
     git -C "$APP_DIR" pull --ff-only
   else
-    if [[ "$DEFAULT_REPO_URL" == *"YOUR_USERNAME/YOUR_REPO"* ]]; then
+    if [[ "$DEFAULT_REPO_URL" == *"Zenvoraa/music-bot"* ]]; then
       prompt_read "Enter your GitHub repository URL (https://github.com/...git): " REPO_INPUT
       if [ -z "$REPO_INPUT" ]; then
         err "GitHub repository URL is required."
