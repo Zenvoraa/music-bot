@@ -41,7 +41,7 @@ Designed for smooth deployment on an **Ubuntu VPS**, it provides a modern **bili
 
 ### Install (One-Line)
 Run this single command on a fresh **Ubuntu 20.04 / 22.04 / 24.04 VPS**.  
-It automatically installs all prerequisites (**Node.js 20 LTS, FFmpeg, FFprobe, Chromaprint, SQLite, build tools, PM2**), clones the repository, **interactively asks for your `BOT_TOKEN` and Admin `Chat ID`**, initializes SQLite, and starts the bot:
+It automatically installs all prerequisites (**Node.js 22 LTS, FFmpeg, FFprobe, Chromaprint, SQLite, build tools, PM2**), clones the repository, **interactively asks for your `BOT_TOKEN` and Admin `Chat ID`**, initializes SQLite, and starts the bot:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Zenvoraa/music-bot/main/scripts/install.sh)
@@ -94,7 +94,7 @@ All optional API keys can be omitted at startup — unconfigured providers disab
    ```bash
    sudo apt-get update
    sudo apt-get install -y curl git ffmpeg libchromaprint-tools build-essential python3
-   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
    sudo apt-get install -y nodejs
    ```
 
