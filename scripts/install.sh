@@ -154,23 +154,23 @@ info "Updating apt and installing all prerequisites (FFmpeg, FFprobe, Chromaprin
 run_sudo apt-get update -y
 run_sudo apt-get install -y "${APT_PACKAGES[@]}"
 
-# 2. Install Node.js 20 LTS if missing or < 20
+# 2. Install Node.js 22 LTS if missing or < 22
 NEED_NODE=0
 if ! command -v node >/dev/null 2>&1; then
   NEED_NODE=1
 else
   NODE_MAJOR=$(node -v | sed 's/v\([0-9]*\).*/\1/')
-  if [ "$NODE_MAJOR" -lt 20 ]; then
+  if [ "$NODE_MAJOR" -lt 22 ]; then
     NEED_NODE=1
   fi
 fi
 
 if [ "$NEED_NODE" -eq 1 ]; then
-  info "Installing Node.js 20 LTS..."
+  info "Installing Node.js 22 LTS..."
   if [ "$(id -u)" -eq 0 ]; then
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   else
-    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+    curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   fi
   run_sudo apt-get install -y nodejs
   if [ "$NODEJS_PACKAGE_PREINSTALLED" -eq 0 ] && [ "$NODE_REPO_WAS_ABSENT" -eq 1 ] && { [ -f /etc/apt/sources.list.d/nodesource.list ] || [ -f /etc/apt/sources.list.d/nodesource.sources ]; }; then
