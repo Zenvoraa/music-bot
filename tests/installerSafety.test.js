@@ -79,6 +79,7 @@ function makeUninstallSandbox(t, { pm2Apps = '[]', pm2Preinstalled = '0', nodePr
     writeFileSync(path.join(mockBin, file), body, { mode: 0o755 });
   }
   const result = spawnSync('bash', [path.join(root, 'scripts/uninstall.sh'), '--yes'], {
+    cwd: home,
     encoding: 'utf8',
     env: {
       ...process.env,
