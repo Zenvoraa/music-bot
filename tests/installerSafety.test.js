@@ -106,7 +106,7 @@ test('uninstaller removes only recorded packages and project-owned PM2 when unus
   assert.match(x.sudoLog, /apt-get purge -y ffmpeg sqlite3/);
   assert.doesNotMatch(x.sudoLog, /apt-get purge -y .*nodejs/);
   assert.match(x.pm2Log, /unstartup/);
-  assert.match(x.npmLog, /uninstall -g pm2/);
+  assert.match(x.sudoLog, /npm uninstall -g pm2/);
 });
 
 test('uninstaller keeps shared PM2 when another app is still registered', t => {
