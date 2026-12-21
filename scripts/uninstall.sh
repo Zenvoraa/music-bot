@@ -139,7 +139,7 @@ else
 fi
 
 rm -f "$MANIFEST_FILE"
-rm -rf "$HOME"/music-bot-backup* /tmp/music-bot* 2>/dev/null || true
+rm -rf "$HOME"/music-bot-backup* 2>/dev/null || true
 
 # 3. Purge only packages that were absent before the installer ran.
 PURGE_PKGS=()
